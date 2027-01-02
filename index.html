@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>The Full Void</title>
+    <meta name="color-scheme" content="dark light">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" async></script>
+<style>
+</style>
+<link rel="icon" href="LLM_Images/PNG.png" sizes="any">
+<link rel="icon" type="image/jpeg" href="LLM_Images/icon.png">
+<link rel="apple-touch-icon" href="LLM_Images/PNG.png">
+
+  </head>
+  <body>
+    <div>
+      <nav>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="hamburger" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+        <ul class="nav-links">
+          <li class="nav-brand">
+            <button style="all: unset; cursor: pointer; width: fit-content; display: flex; align-items: center; gap: 0.125rem;" onclick="window.location.reload();">
+              <img src="LLM_Images/icon.png" alt="The Full Void logo">
+              <h2>The Full Void </h2>
+            </button>
+          </li>
+          <button class="divider-button"></button>
+        <div id="notaccount">
+          <li><button class="navpart" id="about" title="shortcut: 'a'">About</button></li>
+          <button class="divider-button"></button>
+          <li><button class="navpart" id="info" title="shortcut: 'i'">Info</button></li>
+          <button class="divider-button"></button>
+          <li><button class="navpart" id="tools" title="shortcut: 't'">Tools</button></li>
+        </div>
+        <div id="account">
+          <li><button class="navpart" id="login" title="shortcut: 'l'">Login</button></li>
+          <button class="divider-button"></button>
+          <li><button class="navpart" id="signup" title="shortcut: 's'">Sign Up</button></li>
+        </div>
+        </ul>
+      </nav>
+    <header>
+      <h3 id="h3" style="text-align: center;">The Full Void</h3>
+    </header>
+  </div>
+  <main>
+    <iframe id="myframe" src="indexserver.html">Error: Check network connection and browser permissions.</iframe>
+  </main>
+
+<article id="cover">
+  <h1>Loading...</h1>
+</article>
+<script defer>
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'F9') {
+    event.preventDefault();
+    window.location.reload();
+}});
+
+function otherFunction(){
+  iframevariable.contentDocument.head.insertAdjacentHTML("beforeend", document.querySelectorAll('style, link[rel="stylesheet"]').item(0).outerHTML);
+}
+
+const about_btn = document.getElementById("about");
+const info_btn = document.getElementById("info");
+const tools_btn = document.getElementById("tools");
+const login_btn = document.getElementById("login");
+const signup_btn = document.getElementById("signup");
+const main = document.getElementsByTagName("main")[0];
+
+document.addEventListener('keydown',(event)=>{if(event.key==='a'){event.preventDefault();about_btn.click();}});
+document.addEventListener('keydown',(event)=>{if(event.key==='i'){event.preventDefault();info_btn.click();}});
+document.addEventListener('keydown',(event)=>{if(event.key==='t'){event.preventDefault();tools_btn.click();}});
+document.addEventListener('keydown',(event)=>{if(event.key==='l'){event.preventDefault();login_btn.click();}});
+document.addEventListener('keydown',(event)=>{if(event.key==='s'){event.preventDefault();signup_btn.click();}});
+
+const iframevariable = document.getElementById("myframe");
+const cover = document.getElementById("cover");
+const hideCover = () => {cover.style.display='none';};
+iframevariable.addEventListener('load', hideCover);
+window.addEventListener('load', hideCover, { once: true });
+
+about_btn.addEventListener("click", change_about);
+info_btn.addEventListener("click", change_info);
+tools_btn.addEventListener("click", change_tools);
+login_btn.addEventListener("click", change_login);
+signup_btn.addEventListener("click", change_signup);
+
+ 
+function change_about(){iframevariable.src= 'iframed/about.html' ;otherFunction()};
+function change_info(){iframevariable.src = "iframed/info.html";otherFunction()};
+function change_tools(){iframevariable.src= 'iframed/tools.html' ;otherFunction()};
+function change_login(){iframevariable.src= 'iframed/login.html';otherFunction()};
+function change_signup(){iframevariable.src='iframed/signup.html';otherFunction()};
+
+/*
+document.addEventListener('keydown', (event) => {
+  if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if (event.key === 'Enter') {window.open('https://example.com', 'myframe');}
+});
+*/
+
+const supabase = window.supabase.createClient(
+  "https://ycauadgwdnatgbcgnxzh.supabase.co",
+  "sb_publishable_jo4Tc8EBdpHw-bBPIn1aEQ_hKuAPnIp"
+)
+
+const visitorId = localStorage.getItem('visitor_id') || crypto.randomUUID()
+localStorage.setItem('visitor_id', visitorId)
+
+async function sendHeartbeat() {
+  const { data: liveCount, error } = await supabase.rpc('ping_visitor', {
+    p_visitor_id: visitorId,
+  })
+  if (!error) console.log('Live visitors:', liveCount)
+}
+
+sendHeartbeat()
+setInterval(sendHeartbeat, 5000)
+/*
+
+// Save data (must be strings)
+localStorage.setItem("username", "Alex");
+
+// Read data (returns null if key doesn't exist)
+const user = localStorage.getItem("username");
+
+// Remove a single item
+localStorage.removeItem("username");
+
+// Clear all items for the current domain
+localStorage.clear();
+
+
+*/
+</script>
+
+  </body>
+</html>
